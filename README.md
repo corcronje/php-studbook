@@ -24,8 +24,10 @@ The questionnaire records conformation, movement and temperament from 0 to 5
 each. These are simple demonstration criteria, not an association's official
 standard. Culling marks an animal as culled; it does not delete the record.
 
-PDF certificates use TCPDF, and the culling confirmation uses jQuery 1.2.
-PHPUnit 3-style test code is in `tests/`.
+PDF certificates use TCPDF 3.0.002 and Bitstream Vera fonts, and the culling
+confirmation uses jQuery 1.2.3. Their licenses are included with the libraries.
+TCPDF's configured paths were adjusted for this installation. PHPUnit 3-style
+test code is in `tests/`.
 
 PHP 5.2 and its contemporary dependencies are obsolete and unsupported. This
 historical demonstration must not be exposed to the public internet or used to

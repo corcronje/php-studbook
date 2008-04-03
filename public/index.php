@@ -20,14 +20,15 @@ header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 
 $page = isset($_GET['page']) && is_string($_GET['page']) ? $_GET['page'] : 'dashboard';
-$user = $auth->user();
+$user = null;
 $error = '';
-if ($user && $user['role'] === 'breeder' && !BREEDER_ACCESS_ENABLED) {
-    $auth->logout();
-    $user = null;
-}
 
 try {
+    $user = $auth->user();
+    if ($user && $user['role'] === 'breeder' && !BREEDER_ACCESS_ENABLED) {
+        $auth->logout();
+        $user = null;
+    }
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $page === 'login') {
         check_csrf();
         $username = form_value('username', '');

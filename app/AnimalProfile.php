@@ -258,8 +258,10 @@ function animalCertificate($db, $auth)
 
     require_once dirname(__FILE__) . '/../vendor/tcpdf/tcpdf.php';
     $pdf = new TCPDF();
+    $pdf->setPrintHeader(false);
+    $pdf->setPrintFooter(false);
     $pdf->AddPage();
-    $pdf->SetFont('helvetica', '', 11);
+    $pdf->SetFont('vera', '', 11);
     $pdf->Write(0, $text);
     $destination = isset($_GET['download']) && $_GET['download'] === '1' ? 'D' : 'I';
     $pdf->Output('animal-' . $id . '.pdf', $destination);
