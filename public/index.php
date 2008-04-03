@@ -1,7 +1,15 @@
 <?php
 // Buffer page output so form handlers can redirect before the layout is sent.
 ob_start();
-require_once dirname(__FILE__) . '/../app/bootstrap.php';
+try {
+    require_once dirname(__FILE__) . '/../app/bootstrap.php';
+} catch (Exception $e) {
+    error_log($e->getMessage());
+    header('HTTP/1.1 500 Internal Server Error');
+    header('Content-Type: text/plain; charset=UTF-8');
+    echo 'The application could not start. Check the server log and configuration.';
+    exit;
+}
 require_once dirname(__FILE__) . '/../app/StudManagement.php';
 require_once dirname(__FILE__) . '/../app/AnimalManagement.php';
 require_once dirname(__FILE__) . '/../app/AnimalProfile.php';

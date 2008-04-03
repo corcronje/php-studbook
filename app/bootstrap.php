@@ -4,7 +4,12 @@ define('BREEDER_ACCESS_ENABLED', false);
 ini_set('display_errors', '0');
 ini_set('session.use_only_cookies', '1');
 ini_set('session.cookie_httponly', '1');
-session_start();
+if (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off') {
+    ini_set('session.cookie_secure', '1');
+}
+if (!session_start()) {
+    throw new Exception('Could not start the session.');
+}
 
 require_once dirname(__FILE__) . '/Db.php';
 require_once dirname(__FILE__) . '/Auth.php';
