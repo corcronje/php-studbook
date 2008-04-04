@@ -28,17 +28,21 @@ class Auth
             return false;
         }
 
-        if (!isset($row['id']) || !$this->regenerateSessionId()) {
-            return false;
+        if (!isset($row['id'])) {
+            throw new Exception('The user record has no ID.');
+        }
+        if (!$this->regenerateSessionId()) {
+            throw new Exception('Unable to regenerate the session ID.');
         }
 
+        $_SESSION = array();
         $_SESSION['auth_user_id'] = $row['id'];
         return true;
     }
 
     public function logout()
     {
-        unset($_SESSION['auth_user_id']);
+        $_SESSION = array();
 
         if (!$this->regenerateSessionId()) {
             throw new Exception('Unable to regenerate the session ID.');
