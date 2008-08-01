@@ -1,6 +1,5 @@
 <?php
 error_reporting(E_ALL);
-define('BREEDER_ACCESS_ENABLED', false);
 ini_set('display_errors', '0');
 ini_set('session.use_only_cookies', '1');
 ini_set('session.cookie_httponly', '1');

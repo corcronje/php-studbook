@@ -25,23 +25,13 @@ $error = '';
 
 try {
     $user = $auth->user();
-    if ($user && $user['role'] === 'breeder' && !BREEDER_ACCESS_ENABLED) {
-        $auth->logout();
-        $user = null;
-    }
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $page === 'login') {
         check_csrf();
         $username = form_value('username', '');
         $password = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : '';
         if ($auth->login($username, $password)) {
-            $loggedInUser = $auth->user();
-            if ($loggedInUser['role'] === 'breeder' && !BREEDER_ACCESS_ENABLED) {
-                $auth->logout();
-                $error = 'Breeder access is not available yet.';
-            } else {
-                unset($_SESSION['csrf']);
-                redirect('dashboard');
-            }
+            unset($_SESSION['csrf']);
+            redirect('dashboard');
         } else {
             $error = 'Invalid username or password.';
         }
@@ -81,7 +71,7 @@ try {
         echo '<button type="submit">Sign in</button></form>';
     } elseif ($page === 'studs' && $user['role'] === 'admin') {
         studManagement($db);
-    } elseif ($page === 'breeders' && $user['role'] === 'admin' && BREEDER_ACCESS_ENABLED) {
+    } elseif ($page === 'breeders' && $user['role'] === 'admin') {
         breederManagement($db, $auth);
     } elseif ($page === 'animals') {
         animalManagement($db, $auth);
@@ -136,7 +126,7 @@ try {
     <a href="index.php">Dashboard</a>
     <?php if ($user['role'] === 'admin') { ?><a href="index.php?page=studs">Studs</a><?php } ?>
     <a href="index.php?page=animals">Animals</a>
-    <?php if ($user['role'] === 'admin' && BREEDER_ACCESS_ENABLED) { ?><a href="index.php?page=breeders">Breeders</a><?php } ?>
+    <?php if ($user['role'] === 'admin') { ?><a href="index.php?page=breeders">Breeders</a><?php } ?>
     <?php if ($user['role'] === 'breeder') {
         $studs = $auth->linkedStuds(); ?>
     <form method="post" action="index.php?page=switch-stud" class="stud-switch">
