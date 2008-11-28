@@ -256,8 +256,8 @@ function animalCertificate($db, $auth)
     }
     $text .= "\nAncestors\n" . animalCertificateAncestors($tree, 1, '');
 
-    require_once dirname(__FILE__) . '/../vendor/tcpdf/tcpdf.php';
-    $pdf = new TCPDF();
+    require_once dirname(__FILE__) . '/CertificatePdf.php';
+    $pdf = new CertificatePdf();
     $pdf->setPrintHeader(false);
     $pdf->setPrintFooter(false);
     $pdf->AddPage();
