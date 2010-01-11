@@ -28,3 +28,8 @@ PDF certificates use TCPDF 3.0.002 and Bitstream Vera fonts, and the culling
 confirmation uses jQuery 1.2.3. Their licenses are included with the libraries.
 TCPDF's configured paths were adjusted for this installation. PHPUnit 3-style
 test code is in `tests/`.
+
+## Warning and disclaimer
+PHP 5.2 and its contemporary dependencies are obsolete and unsupported. This
+application must not be exposed to the public internet or used to
+store sensitive production data.
